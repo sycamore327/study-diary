@@ -296,10 +296,24 @@
         <blockquote>生活类比：店里有个人一直坐着，物业就不敢断电锁门。</blockquote>
         <p>开机自启靠启动文件夹里的 <code>wsl-keepalive.vbs</code>。这次它启动失败后没有重试，守夜的人没到位，所以出了故障。</p>
 
+        <h3>先打开对的地方</h3>
+        <p>这些命令不是敲在网页、聊天框或文件资源管理器里，而是在 Windows 的「PowerShell」窗口里：</p>
+        <ol>
+          <li>按键盘上的 <code>Win</code> 键（或点开始菜单）。</li>
+          <li>在搜索框输入 <code>PowerShell</code>，打开「Windows PowerShell」。普通权限就够，不需要管理员。</li>
+          <li>看到蓝色窗口，提示符是 <code>PS C:\Users\你的名字&gt;</code>，就可以敲命令了。</li>
+        </ol>
+        <p>敲之前注意两点：</p>
+        <ul>
+          <li><strong>先切到英文输入法。</strong>中文输入法打出来的「－」是全角横杠，Windows 不认，会报「无效的命令行参数」。</li>
+          <li>别把字母 <code>l</code>（小写 L）打成数字 <code>1</code>，它俩长得很像。拿不准就用下面的长写法。</li>
+        </ul>
+
         <h3>以后自己排查：三步</h3>
         <p><strong>第 1 步：看房间有没有人</strong></p>
-        <pre><code>wsl -l -v</code></pre>
-        <p>STATE 显示 <code>Running</code> 是活着，<code>Stopped</code> 就是关机了，问题多半在这。</p>
+        <pre><code>wsl --list --verbose</code></pre>
+        <p>STATE 显示 <code>Running</code> 是活着，<code>Stopped</code> 就是关机了，问题多半在这。熟练后可以简写成 <code>wsl -l -v</code>（两个英文短横 + 小写字母 L）。</p>
+        <blockquote>如果第一步就报「无效的命令行参数」，基本是输入法的锅：切回英文输入法重新敲，或者直接复制上面那段命令。</blockquote>
 
         <p><strong>第 2 步：叫醒守夜</strong></p>
         <pre><code>Start-Process -WindowStyle Hidden wsl.exe -ArgumentList "-d","Ubuntu","-u","root","--","sleep","infinity"</code></pre>
