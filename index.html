@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的学习日记</title>
+<meta name="description" content="sycamore 的个人学习记录：Linux、Python 与日常踩坑。">
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --card: #fffdf9;
+    --ink: #20232a;
+    --muted: #7a7f87;
+    --line: #e6e2d9;
+    --accent: #2f6f5e;
+    --accent-soft: #e7f0ec;
+    --code-bg: #22272e;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  a { color: var(--accent); }
+
+  /* ---------- 头部 ---------- */
+  .site-header {
+    padding: 72px 0 44px;
+  }
+
+  .site-header h1 {
+    margin: 0;
+    font-size: clamp(26px, 5vw, 34px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .site-header .sub {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ---------- 时间线 ---------- */
+  .timeline {
+    position: relative;
+    padding-top: 24px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 108px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 32px;
+    margin-bottom: 34px;
+  }
+
+  .entry-date {
+    position: relative;
+    text-align: right;
+    padding-top: 24px;
+  }
+
+  .entry-date::after {
+    content: "";
+    position: absolute;
+    top: 32px;
+    right: -17px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+
+  .entry-date .day {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .entry-date .year {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- 卡片 ---------- */
+  .entry-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 26px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .entry-card:hover {
+    box-shadow: 0 10px 30px rgba(31, 40, 35, 0.07);
+    transform: translateY(-1px);
+  }
+
+  .entry-card h2 {
+    margin: 0 0 12px;
+    font-size: 19px;
+    font-weight: 650;
+    line-height: 1.45;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .tag {
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 10px;
+    line-height: 1.7;
+  }
+
+  .summary {
+    margin: 0;
+    color: #4c5158;
+    font-size: 15px;
+  }
+
+  .body {
+    margin-top: 8px;
+  }
+
+  .body h3 {
+    margin: 24px 0 8px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+  }
+
+  .body p { margin: 8px 0; font-size: 15px; }
+
+  .body ul {
+    margin: 8px 0;
+    padding-left: 20px;
+  }
+
+  .body li {
+    margin: 6px 0;
+    font-size: 15px;
+  }
+
+  .body strong { font-weight: 650; }
+
+  .body blockquote {
+    margin: 12px 0;
+    padding: 4px 16px;
+    border-left: 3px solid var(--accent);
+    color: #4c5158;
+    background: var(--accent-soft);
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: 0.88em;
+    background: #efece5;
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  pre {
+    background: var(--code-bg);
+    color: #e8e6e1;
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  /* ---------- 页脚 ---------- */
+  .site-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .site-footer a { color: var(--muted); }
+
+  /* ---------- 手机 ---------- */
+  @media (max-width: 640px) {
+    body { padding: 0 16px 56px; }
+
+    .site-header { padding: 48px 0 24px; }
+
+    .timeline { padding-top: 8px; }
+
+    .timeline::before { display: none; }
+
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .entry-date {
+      text-align: left;
+      padding-top: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-date::after { display: none; }
+
+    .entry-date .day { font-size: 15px; }
+
+    .entry-card { padding: 18px 18px; }
+
+    .entry-card h2 { font-size: 17px; }
+
+    pre { font-size: 12.5px; padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>我的学习日记</h1>
+  <p class="sub">sycamore 的学习记录 · 已记 <span id="count">0</span> 条</p>
+</header>
+
+<main class="timeline" id="timeline"></main>
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> sycamore · </span>
+  <a href="https://github.com/sycamore327/study-diary" target="_blank" rel="noopener">仓库</a>
+</footer>
+
+<script>
+  const entries = [
+    {
+      date: "2026-11-27",
+      title: "修好 Linux 远程桌面：第一次认识「守夜进程」",
+      tags: ["Linux", "WSL", "xrdp"],
+      summary: "mstsc 连不上 Ubuntu 桌面，查下来是 WSL 虚拟机被自动关机了。顺手搞懂了守夜进程在干嘛，以及以后自己三步排查的方法。",
+      body: `
+        <h3>出了什么问题</h3>
+        <p>远程桌面连 <code>localhost</code>，弹出「远程桌面由于以下原因之一无法连接到远程计算机」。看着像网络问题，其实不是。</p>
+
+        <h3>真正的原因</h3>
+        <p>WSL 不是 Windows 的一个普通窗口，而是一台<strong>轻量虚拟机</strong>。Windows 发现里面没有进程在干活，就会自动把整个 Linux 关掉来省内存。Ubuntu 一关，xrdp（Linux 那边的远程桌面服务）和 3389 端口就一起消失了，mstsc 自然连不上。</p>
+
+        <h3>守夜进程是什么</h3>
+        <p>办法是在 Linux 里挂一个 <code>sleep infinity</code>，意思是「睡到天荒地老」。Windows 看到屋里还有进程活着，就不会关虚拟机。</p>
+        <blockquote>生活类比：店里有个人一直坐着，物业就不敢断电锁门。</blockquote>
+        <p>开机自启靠启动文件夹里的 <code>wsl-keepalive.vbs</code>。这次它启动失败后没有重试，守夜的人没到位，所以出了故障。</p>
+
+        <h3>以后自己排查：三步</h3>
+        <p><strong>第 1 步：看房间有没有人</strong></p>
+        <pre><code>wsl -l -v</code></pre>
+        <p>STATE 显示 <code>Running</code> 是活着，<code>Stopped</code> 就是关机了，问题多半在这。</p>
+
+        <p><strong>第 2 步：叫醒守夜</strong></p>
+        <pre><code>Start-Process -WindowStyle Hidden wsl.exe -ArgumentList "-d","Ubuntu","-u","root","--","sleep","infinity"</code></pre>
+        <p>敲完没有任何反应是正常的，它躲到后台去了。</p>
+
+        <p><strong>第 3 步：看门开没开</strong></p>
+        <pre><code>Test-NetConnection localhost -Port 3389 -InformationLevel Quiet</code></pre>
+        <p>显示 <code>True</code> 就能连了；<code>False</code> 就重启 xrdp：</p>
+        <pre><code>wsl -d Ubuntu -u root -- systemctl restart xrdp</code></pre>
+        <p>还不行就看日志：</p>
+        <pre><code>wsl -d Ubuntu -u root -- journalctl -u xrdp -n 30 --no-pager</code></pre>
+
+        <h3>记住这个口诀</h3>
+        <blockquote>先看屋里有没有人，再看门开没开。</blockquote>
+
+        <h3>今天学到的词</h3>
+        <ul>
+          <li><strong>WSL2</strong>：Windows 里的轻量 Linux 虚拟机。</li>
+          <li><strong>xrdp</strong>：Linux 侧的远程桌面服务，监听 3389 端口。</li>
+          <li><strong>sleep infinity</strong>：永不结束的空转进程，用来「占位」防止虚拟机自动关机。</li>
+          <li><strong>systemd</strong>：Linux 的服务管家，开机会自动把 xrdp 拉起来。</li>
+        </ul>
+      `
+    }
+  ];
+
+  function render() {
+    const list = document.getElementById("timeline");
+    list.innerHTML = "";
+
+    const sorted = [...entries].sort((a, b) => (a.date < b.date ? 1 : -1));
+    document.getElementById("count").textContent = sorted.length;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    for (const entry of sorted) {
+      const [y, m, d] = entry.date.split("-");
+      const article = document.createElement("article");
+      article.className = "entry";
+      article.innerHTML = `
+        <div class="entry-date">
+          <span class="day">${m}.${d}</span>
+          <span class="year">${y}</span>
+        </div>
+        <div class="entry-card">
+          <h2>${entry.title}</h2>
+          <div class="tags">${(entry.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <p class="summary">${entry.summary}</p>
+          <div class="body">${entry.body}</div>
+        </div>
+      `;
+      list.appendChild(article);
+    }
+  }
+
+  render();
+</script>
+
+</body>
+</html>
